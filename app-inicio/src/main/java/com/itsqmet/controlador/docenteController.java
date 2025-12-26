@@ -16,33 +16,33 @@ public class docenteController {
     @Autowired
     private CursoRepository cursoRepository;
 
-    // 1. Listar cursos (Permitido para DOCENTE)
+    // 1. Listar cursos
     @GetMapping("/cursos")
     public String listarCursos(Model model) {
         List<Curso> cursos = cursoRepository.findAll();
         model.addAttribute("cursos", cursos);
-        return "docente/cursos"; // Retorna la vista en templates/docente/cursos.html
+        return "/cursos";
     }
 
-    // 2. Formulario para Crear curso (Permitido para DOCENTE)
+    // 2. Formulario para Crear curso
     @GetMapping("/cursos/nuevo")
     public String formularioCrear(Model model) {
         model.addAttribute("curso", new Curso());
         return "docente/form-curso";
     }
 
-    // 3. Guardar/Registrar curso (Permitido para DOCENTE)
+    // 3. Guardar
     @PostMapping("/cursos/registrar")
     public String guardarCurso(@ModelAttribute Curso curso) {
         cursoRepository.save(curso);
         return "redirect:/docente/cursos";
     }
 
-    // 4. Formulario para Editar curso (Permitido para DOCENTE)
+    // 4. Formulario para Editar curso
     @GetMapping("/cursos/editar/{id}")
     public String formularioEditar(@PathVariable Long id, Model model) {
         Curso curso = cursoRepository.findById(id).orElse(null);
         model.addAttribute("curso", curso);
-        return "docente/form-curso";
+        return "/form.curso";
     }
 }

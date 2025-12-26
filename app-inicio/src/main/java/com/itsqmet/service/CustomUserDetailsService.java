@@ -17,14 +17,13 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        // Buscar usuario en la tabla por username (Requisito 5)
+
         Usuario usuario = usuarioRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 
-        // Retornar el usuario con su rol para el control de acceso (Punto 3)
         return User.withUsername(usuario.getUsername())
                 .password(usuario.getPassword())
-                .roles(usuario.getRol()) // Spring Security añade automáticamente "ROLE_"
+                .roles(usuario.getRol())
                 .build();
     }
 }

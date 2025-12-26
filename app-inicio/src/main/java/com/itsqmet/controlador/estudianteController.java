@@ -33,14 +33,14 @@ public class estudianteController {
         String username = authentication.getName();
 
         model.addAttribute("inscripciones", inscripcionRepository.findAll());
-        return "estudiante/miscursos"; // templates/estudiante/miscursos.html
+        return "/estudiante";
     }
 
     // 2. Listar todos los cursos
     @GetMapping("/cursos")
     public String listarCursos(Model model) {
         model.addAttribute("cursos", cursoRepository.findAll());
-        return "estudiante/lista-cursos";
+        return "/cursos";
     }
 
     // 3. Inscribirse en un curso
@@ -58,6 +58,6 @@ public class estudianteController {
             inscripcion.setUsuario(estudiante);
             inscripcionRepository.save(inscripcion);
         }
-        return "redirect:/estudiante/miscursos";
+        return "redirect:/estudiante";
     }
 }

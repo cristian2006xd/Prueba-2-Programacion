@@ -45,13 +45,13 @@ public class adminController {
     public String registrarUsuario(@ModelAttribute Usuario usuario) {
         // Utilizamos el service para asegurar que la contraseña se cifre
         usuarioService.registrarUsuario(usuario);
-        return "redirect:/admin/dashboard";
+        return "redirect:/dashboard";
     }
 
     // 4. Eliminar Curso
     @PostMapping("/cursos/eliminar/{id}")
     public String eliminarCurso(@PathVariable Long id) {
         cursoRepository.deleteById(id);
-        return "redirect:/admin/dashboard";
+        return "redirect:/dashboard";
     }
 }

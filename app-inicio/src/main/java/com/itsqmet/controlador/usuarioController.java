@@ -21,25 +21,24 @@ public class usuarioController {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // 1. Mostrar el formulario de registro (Punto 5 y 6)
+    // 1. Mostrar el formulario
     @GetMapping("/formUsuario")
     public String mostrarFormulario(Model model) {
         model.addAttribute("usuario", new Usuario());
         return "pages/formUsuario"; // Ubicación: templates/pages/formUsuario.html
     }
 
-    // 2. Procesar el registro cifrando la contraseña (Punto 6)
+    // 2. Procesar el registro
     @PostMapping("/registrarUsuario")
     public String registrarUsuario(@ModelAttribute Usuario usuario) {
-        // Llamamos al servicio que tiene el PasswordEncoder de BCrypt
         usuarioService.registrarUsuario(usuario);
-        return "redirect:/login"; // Tras registrarse, va al login
+        return "redirect:/login";
     }
 
-    // 3. Listar usuarios (Opcional, útil para el Admin)
+    // 3. Listar usuarios
     @GetMapping
     public String listarUsuarios(Model model) {
         model.addAttribute("usuarios", usuarioRepository.findAll());
-        return "admin/usuarios";
+        return "/usuarios";
     }
 }

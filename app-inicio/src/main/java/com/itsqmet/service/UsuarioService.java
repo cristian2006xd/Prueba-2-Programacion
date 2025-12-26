@@ -13,14 +13,12 @@ public class UsuarioService {
     private UsuarioRepository usuarioRepository;
 
     @Autowired
-    private PasswordEncoder passwordEncoder; // Inyecta el bean BCrypt definido en SecurityConfig
+    private PasswordEncoder passwordEncoder;
 
     public void registrarUsuario(Usuario usuario) {
-        // Cifrar la contraseña antes de guardar (Requisito 6)
         String passwordCifrada = passwordEncoder.encode(usuario.getPassword());
         usuario.setPassword(passwordCifrada);
 
-        // Guardar en la tabla 'usuarios' (Requisito 5)
         usuarioRepository.save(usuario);
     }
 }
