@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Cursos | Docente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50">
+<nav class="bg-emerald-700 text-white p-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+        <span class="font-bold">EduTech - Panel Docente</span>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit" class="text-sm bg-emerald-800 px-3 py-1 rounded">Cerrar Sesión</button>
+        </form>
+    </div>
+</nav>
+
+<div class="container mx-auto mt-10 p-4">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-slate-800">Mis Cursos</h2>
+        <a href="/docente/cursos/nuevo" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-700 transition">
+            + Crear Nuevo Curso
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-md overflow-hidden border border-slate-200">
+        <table class="w-full text-left">
+            <thead class="bg-slate-50 border-b">
+            <tr>
+                <th class="px-6 py-4 text-sm font-bold text-slate-600">Nombre del Curso</th>
+                <th class="px-6 py-4 text-sm font-bold text-slate-600 text-center">Cupo Actual</th>
+                <th class="px-6 py-4 text-sm font-bold text-slate-600 text-right">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="c : ${cursos}" class="border-b hover:bg-slate-50 transition">
+                <td class="px-6 py-4 font-medium text-slate-800" th:text="${c.nombre}">Nombre</td>
+                <td class="px-6 py-4 text-center">
+                    <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-md text-xs font-bold" th:text="${c.cupo}">20</span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                    <a th:href="@{/docente/cursos/editar/{id}(id=${c.id})}" class="text-emerald-600 font-bold hover:underline">
+                        Editar
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

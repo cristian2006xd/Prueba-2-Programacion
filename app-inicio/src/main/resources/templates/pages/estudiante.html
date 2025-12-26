@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Panel de Aprendizaje | EduTech</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50">
+
+<nav class="bg-indigo-600 text-white p-4 shadow-lg">
+    <div class="container mx-auto flex justify-between items-center">
+        <div class="flex items-center gap-2">
+            <i class="fas fa-graduation-cap text-2xl"></i>
+            <span class="font-bold text-lg">EduTech Estudiante</span>
+        </div>
+        <div class="flex items-center gap-6">
+            <span class="text-sm border-r border-indigo-400 pr-6" th:text="'Hola, ' + ${#authentication.name}">Usuario</span>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="text-xs bg-indigo-700 hover:bg-indigo-800 px-4 py-2 rounded-full transition">
+                    Cerrar Sesión
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mx-auto mt-10 p-4">
+
+    <div class="mb-12">
+        <h2 class="text-xl font-extrabold text-slate-800 mb-6 flex items-center">
+            <i class="fas fa-search-plus mr-2 text-indigo-500"></i> Explorar Nuevos Cursos
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div th:each="curso : ${cursos}" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition">
+                <h3 class="font-bold text-lg text-slate-800 mb-2" th:text="${curso.nombre}">Curso de Java</h3>
+                <p class="text-slate-500 text-sm mb-4">Cupos disponibles: <span class="font-bold text-indigo-600" th:text="${curso.cupo}">20</span></p>
+
+                <form th:action="@{/estudiante/inscribir/{id}(id=${curso.id})}" method="post">
+                    <button type="submit" class="w-full bg-indigo-50 text-indigo-600 font-bold py-2 rounded-xl hover:bg-indigo-600 hover:text-white transition">
+                        Inscribirme ahora
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <h2 class="text-xl font-extrabold text-slate-800 mb-6 flex items-center">
+            <i class="fas fa-check-circle mr-2 text-emerald-500"></i> Mis Cursos Inscritos
+        </h2>
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-slate-50 border-b">
+                <tr>
+                    <th class="px-6 py-4 text-sm font-bold text-slate-500">Curso</th>
+                    <th class="px-6 py-4 text-sm font-bold text-slate-500">Fecha de Inscripción</th>
+                    <th class="px-6 py-4 text-sm font-bold text-slate-500 text-right">Estado</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="ins : ${inscripciones}" class="border-b last:border-0 hover:bg-slate-50 transition">
+                    <td class="px-6 py-4 font-semibold text-slate-800" th:text="${ins.curso.nombre}">Spring Boot Pro</td>
+                    <td class="px-6 py-4 text-slate-500" th:text="${ins.fecha}">2023-10-27</td>
+                    <td class="px-6 py-4 text-right">
+                        <span class="bg-emerald-100 text-emerald-700 text-[10px] font-bold px-3 py-1 rounded-full uppercase">Activo</span>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(inscripciones)}">
+                    <td colspan="3" class="px-6 py-10 text-center text-slate-400 italic">
+                        Aún no te has inscrito en ningún curso.
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

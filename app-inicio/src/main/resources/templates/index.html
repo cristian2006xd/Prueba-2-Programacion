@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTech | Plataforma de Cursos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+    </style>
+</head>
+<body>
+
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="min-h-screen">
+
+    <section class="max-w-screen-xl mx-auto mt-8 px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-900 rounded-3xl p-8 shadow-2xl border border-slate-800">
+
+            <div class="lg:col-span-4 space-y-6">
+                <span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-500/20">Acceso Ilimitado</span>
+                <h1 class="text-4xl md:text-5xl font-extrabold text-white leading-tight">
+                    Eleva tu carrera con <span class="text-emerald-400">expertos.</span>
+                </h1>
+                <p class="text-slate-400 text-lg">Más de 500 cursos técnicos con certificación internacional. Aprende a tu ritmo, desde cualquier lugar.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition shadow-lg shadow-emerald-900/20">Ver Catálogo</a>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8">
+                <div id="course-carousel" class="relative w-full shadow-2xl rounded-2xl overflow-hidden" data-carousel="slide">
+                    <div class="relative h-64 md:h-[400px]">
+                        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600" class="absolute block w-full h-full object-cover brightness-50" alt="Estudiante">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <h2 class="text-white text-3xl font-bold">Bootcamp: Desarrollo Web 2025</h2>
+                            </div>
+                        </div>
+                        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600" class="absolute block w-full h-full object-cover brightness-50" alt="Equipo">
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <h2 class="text-white text-3xl font-bold">Liderazgo de Equipos Técnicos</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto py-12 px-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm hover:border-indigo-200 transition">
+                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900">Panel de Control</h3>
+                <p class="text-sm text-gray-500 mb-4">Gestiona usuarios, reportes y métricas globales.</p>
+                <span class="text-xs font-semibold text-indigo-600 uppercase">Rol: Administrador</span>
+            </div>
+
+            <div class="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm hover:border-emerald-200 transition">
+                <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900">Mis Cursos</h3>
+                <p class="text-sm text-gray-500 mb-4">Sube contenido, califica tareas y responde dudas.</p>
+                <span class="text-xs font-semibold text-emerald-600 uppercase">Rol: Instructor</span>
+            </div>
+
+            <div class="p-6 bg-white border border-gray-100 rounded-2xl shadow-sm hover:border-amber-200 transition">
+                <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center mb-4">
+                    <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+                </div>
+                <h3 class="font-bold text-slate-900">Mi Aprendizaje</h3>
+                <p class="text-sm text-gray-500 mb-4">Continúa tus lecciones y descarga certificados.</p>
+                <span class="text-xs font-semibold text-amber-600 uppercase">Rol: Estudiante</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-screen-xl mx-auto py-8 px-4">
+        <div class="flex justify-between items-end mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-slate-900">Cursos Populares</h2>
+                <p class="text-gray-500">Inicia hoy mismo tu transformación digital</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
+                <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?q=80&w=800" alt="React">
+                <div class="p-6">
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="px-2 py-1 bg-blue-100 text-blue-700 text-[10px] font-bold rounded uppercase">Frontend</span>
+                        <span class="text-gray-400 text-xs">24 horas de contenido</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">React Pro: De Cero a Experto</h3>
+                    <p class="text-gray-600 text-sm mb-4">Domina hooks, context API y despliegue en la nube.</p>
+                    <div class="flex items-center justify-between border-t pt-4">
+                        <span class="font-bold text-lg text-slate-900">Gratis</span>
+                        <button class="px-4 py-2 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-700 transition">Inscribirse</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="bg-white border-t border-gray-100 mt-20">
+    <div class="max-w-screen-xl mx-auto p-8 md:py-12 text-center">
+        <span class="self-center text-2xl font-bold text-indigo-600">EduTech™</span>
+        <p class="text-gray-400 text-sm mt-2">© 2025 Sistema de Gestión de Cursos. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+</body>
+</html>
